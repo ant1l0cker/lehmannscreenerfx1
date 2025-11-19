@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LehmannscreenerFx - Gold Trading Specialist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a3a5f;
+            --secondary-blue: #2c5a8a;
+            --accent-blue: #4a90e2;
+            --gold-color: #ffd700;
+            --light-blue: #e6f0ff;
+            --dark-blue: #0a1f33;
+            --text-light: #f5f5f5;
+            --text-dark: #333;
+            --success: #28a745;
+            --warning: #ffc107;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+        }
+
+        .dark-mode {
+            --primary-blue: #2c5a8a;
+            --secondary-blue: #1a3a5f;
+            --accent-blue: #4a90e2;
+            --gold-color: #ffd700;
+            --light-blue: #1a2a3a;
+            --dark-blue: #0a1f33;
+            --text-light: #f5f5f5;
+            --text-dark: #e0e0e0;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --header-bg: linear-gradient(135deg, #1a3a5f, #0a1f33);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--header-bg);
+            color: var(--text-light);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 22px;
+            color: white;
+            box-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--accent-blue);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--gold-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-color);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 20px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 31, 51, 0.85), rgba(10, 31, 51, 0.9)), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--gold-color);
+            color: var(--dark-blue);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .cta-button:hover {
+            background: #e6c200;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: var(--card-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-dark);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            border-top: 4px solid var(--gold-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--accent-blue);
+            font-size: 28px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        /* Gold Trading Section */
+        .gold-trading {
+            padding: 80px 0;
+            background: linear-gradient(rgba(255, 215, 0, 0.05), rgba(255, 215, 0, 0.1));
+        }
+
+        .gold-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .gold-text {
+            flex: 1;
+        }
+
+        .gold-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .gold-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .gold-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .gold-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .experience-badge {
+            display: inline-block;
+            background: var(--gold-color);
+            color: var(--dark-blue);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .signals-info {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--gold-color);
+        }
+
+        /* Account Creation Section */
+        .account-creation {
+            padding: 80px 0;
+            background: var(--light-blue);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .form-tabs {
+            display: flex;
+            background: var(--primary-blue);
+        }
+
+        .form-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .form-tab.active {
+            background: var(--accent-blue);
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+            background: var(--bg-color);
+            color: var(--text-dark);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-blue);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+
+        .submit-btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #3a80d2;
+        }
+
+        /* Telegram Community Section */
+        .telegram-community {
+            padding: 80px 0;
+            background: var(--card-bg);
+        }
+
+        .community-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .community-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 30px;
+        }
+
+        .community-header i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: #0088cc;
+        }
+
+        .community-body {
+            padding: 30px;
+        }
+
+        .community-body p {
+            margin-bottom: 20px;
+        }
+
+        .telegram-btn {
+            display: inline-block;
+            background: #0088cc;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .telegram-btn:hover {
+            background: #0077b3;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background: var(--light-blue);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--accent-blue);
+            font-size: 28px;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        .contact-card p {
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-blue);
+            color: var(--text-light);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent-blue);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-blue);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        .modal p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .modal-btn {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+
+        .modal-btn:hover {
+            background: #3a80d2;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--accent-blue);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .gold-content {
+                flex-direction: column;
+            }
+
+            .gold-text, .gold-image {
+                flex: none;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+                display: none;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .form-tabs {
+                flex-direction: column;
+            }
+
+            .cta-button, .submit-btn, .telegram-btn, .modal-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .features-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .features, .gold-trading, .account-creation, .telegram-community, .contact-section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">JM</div>
+                    <div class="logo-text">Lehmann<span>screenerFx</span></div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#gold">Gold Trading</a></li>
+                        <li><a href="#account">Create Account</a></li>
+                        <li><a href="#community">Telegram Community</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div style="display: flex; align-items: center;">
+                    <div class="mobile-menu">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Gold Trading Specialist</h1>
+            <p>With 4+ years of expertise in XAUUSD and GC futures trading, I provide premium signals and education focused exclusively on gold markets.</p>
+            <a href="#account" class="cta-button">Start Trading Gold Now</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Trade With LehmannscreenerFx?</h2>
+                <p>Specialized gold trading expertise with proven results</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Gold-Focused Analysis</h3>
+                    <p>Get specialized technical and fundamental analysis focused exclusively on XAUUSD and GC futures.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Expert Gold Community</h3>
+                    <p>Join our FREE Telegram community of gold traders sharing insights and strategies daily.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Gold Trading Education</h3>
+                    <p>Learn gold-specific trading strategies from my 4+ years of focused experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gold Trading Section -->
+    <section class="gold-trading" id="gold">
+        <div class="container">
+            <div class="gold-content">
+                <div class="gold-text">
+                    <h2>Exclusive Gold Trading Expertise</h2>
+                    <p>I specialize exclusively in trading gold (XAUUSD) and gold futures (GC), with over 4 years of focused experience in these specific markets.</p>
+                    <p>Unlike general forex traders, my analysis and strategies are specifically tailored to the unique characteristics of gold markets, providing you with a significant edge.</p>
+                    <p>Through my JustMarkets partnership, you'll get access to premium gold trading signals, specialized education, and a community focused entirely on gold trading success.</p>
+                    <div class="experience-badge">4+ Years Gold Trading Experience</div>
+
+                    <div class="signals-info">
+                        <h3><i class="fas fa-bell"></i> FREE Gold Signals</h3>
+                        <p>Join my FREE Telegram channel and receive <strong>5 high-quality gold signals daily</strong> for XAUUSD and GC futures.</p>
+                        <p>No hidden fees, no subscriptions - just pure gold trading value!</p>
+                    </div>
+                </div>
+                <div class="gold-image">
+                    <img src="https://images.unsplash.com/photo-1596436889106-be35e8435c68?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Gold Trading Chart">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Account Creation Section -->
+    <section class="account-creation" id="account">
+        <div class="container">
+            <div class="section-title">
+                <h2>Create Your JustMarkets Account</h2>
+                <p>Open your trading account under our partnership and get exclusive gold trading benefits</p>
+            </div>
+            <div class="form-container">
+                <div class="form-tabs">
+                    <div class="form-tab active">Personal Information</div>
+                    <div class="form-tab">Account Details</div>
+                    <div class="form-tab">Verification</div>
+                </div>
+                <div class="form-content">
+                    <form id="account-form">
+                        <div class="form-group">
+                            <label for="fullname">Full Name</label>
+                            <input type="text" id="fullname" name="fullname" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country of Residence</label>
+                            <select id="country" name="country" class="form-control" required>
+                                <option value="">Select your country</option>
+                                <option value="KE">Kenya</option>
+                                <option value="US">United States</option>
+                                <option value="GB">United Kingdom</option>
+                                <option value="DE">Germany</option>
+                                <option value="FR">France</option>
+                                <option value="CA">Canada</option>
+                                <option value="AU">Australia</option>
+                                <option value="NG">Nigeria</option>
+                                <option value="ZA">South Africa</option>
+                                <option value="IN">India</option>
+                                <option value="CN">China</option>
+                                <option value="JP">Japan</option>
+                                <option value="BR">Brazil</option>
+                                <option value="MX">Mexico</option>
+                                <option value="RU">Russia</option>
+                                <option value="SA">Saudi Arabia</option>
+                                <option value="AE">United Arab Emirates</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="trading-experience">Trading Experience</label>
+                            <select id="trading-experience" name="experience" class="form-control" required>
+                                <option value="">Select your experience level</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <div class="spinner" id="formSpinner"></div>
+                        <button type="submit" class="submit-btn" id="submitBtn">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Telegram Community Section -->
+    <section class="telegram-community" id="community">
+        <div class="container">
+            <div class="section-title">
+                <h2>Join Our Free Gold Trading Telegram Community</h2>
+                <p>Connect with fellow gold traders and get daily XAUUSD/GC insights</p>
+            </div>
+            <div class="community-card">
+                <div class="community-header">
+                    <i class="fab fa-telegram"></i>
+                    <h3>LehmannscreenerFx Gold Trading Community</h3>
+                </div>
+                <div class="community-body">
+                    <p>Our exclusive <strong>FREE</strong> Telegram community is focused entirely on gold trading - XAUUSD and GC futures.</p>
+                    <p>By joining, you'll get:</p>
+                    <ul style="text-align: left; margin: 20px 0;">
+                        <li><strong>5 FREE gold signals daily</strong> for XAUUSD and GC futures</li>
+                        <li>Daily gold market analysis and trading insights</li>
+                        <li>Live gold trading sessions with expert traders</li>
+                        <li>Gold-specific educational content and strategies</li>
+                        <li>Community support focused on gold trading</li>
+                    </ul>
+                    <a href="https://t.me/lehmannscreener_FX" class="telegram-btn" target="_blank">Join Our FREE Gold Trading Channel</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Me</h2>
+                <p>Get in touch for personalized gold trading assistance</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Phone</h3>
+                    <p>+254 110 493 736</p>
+                    <p>Available for trading consultations</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p>lehmann10b@gmail.com</p>
+                    <p>Response within 24 hours</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3>Telegram</h3>
+                    <p>@lehmannscreener_FX</p>
+                    <p>Direct messaging available</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>@lehmannscreener</p>
+                    <p>Follow for trading insights</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LehmannscreenerFx</h3>
+                    <p>Gold Trading Specialist with 4+ years of focused experience in XAUUSD and GC futures markets.</p>
+                    <div class="social-links">
+                        <a href="https://t.me/lehmannscreener_FX" target="_blank"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/lehmannscreener" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#gold">Gold Trading</a></li>
+                        <li><a href="#account">Create Account</a></li>
+                        <li><a href="#community">Telegram Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Details</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +254 110 493 736</li>
+                        <li><i class="fas fa-envelope"></i> lehmann10b@gmail.com</li>
+                        <li><i class="fab fa-telegram"></i> @lehmannscreener_FX</li>
+                        <li><i class="fab fa-instagram"></i> @lehmannscreener</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025-2026 LehmannscreenerFx. All rights reserved. | Partnered with JustMarkets</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <h3>Registration Successful!</h3>
+            <p>Thank you for registering with LehmannscreenerFx. Your information has been submitted successfully.</p>
+            <p>You're one step away from accessing premium gold trading signals and education.</p>
+            <a href="https://one.justmarkets.link/a/1hnn50fwx3" class="modal-btn" target="_blank">Start Trading Now</a>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+
+        // Form tab functionality
+        const tabs = document.querySelectorAll('.form-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+
+        // Form submission
+        document.getElementById('account-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Show loading spinner and disable submit button
+            const spinner = document.getElementById('formSpinner');
+            const submitBtn = document.getElementById('submitBtn');
+            spinner.style.display = 'block';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                // Submit form data to Formspree
+                const formData = new FormData(this);
+
+                const response = await fetch('https://formspree.io/f/mrbjpoly', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    // Show success modal
+                    document.getElementById('successModal').style.display = 'flex';
+                    // Reset form
+                    this.reset();
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            } catch (error) {
+                alert('There was an error submitting your form. Please try again or contact me directly.');
+                console.error('Form submission error:', error);
+            } finally {
+                // Hide spinner and re-enable submit button
+                spinner.style.display = 'none';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Account';
+            }
+        });
+
+        // Dark mode toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+
+            // Save theme preference to localStorage
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+        });
+
+        // Check for saved theme preference
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedDarkMode = localStorage.getItem('darkMode') === 'true';
+
+            if (savedDarkMode) {
+                document.body.classList.add('dark-mode');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('successModal');
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
